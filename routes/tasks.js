@@ -9,20 +9,21 @@ router.get("/", (req, res) => {
 })
 
 router.post("/", (req, res) => {
+    const id = Number(req.params.id)
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({error: "id должен быть положительным"})
+    }
+
     const title = String(req.body?.title ?? "").trim()
-    const project_id = Number(req.body?.project_id)
-
     if (!title) {
-        return res.status(400).json({error: "title обязателен!"})
+        db.prepare("UPDATE projects SET title = ? WHERE id = ?").run(id)
     }
 
-    if (!Number.isInteger(project_id) || project_id <= 0) {
-        return res.status(400).json({error: "Некорректный ID!"})
+    const done = Boolean(req.body?.done ?? "")
+    if (done) {
+        db.prepare("UPDATE projects SET title = ? WHERE id = ?").run(done)
     }
-
-    const result = db
-        .prepare("INSERT INTO tasks (title, project_id) VALUES (?, ?)")
-        .run(title)
 
     const task = db
         .prepare("SELECT * FROM tasks WHERE id = ?")
