@@ -1,0 +1,5 @@
+node_modules
+database.db
+.env
+// https://api.mydomain.com/api/users/123/delete?name=neznau
+// протокол://поддомен.домен.доменная_зона/путь/параметр_пути/дуйствие/параметр_запроса=значение
