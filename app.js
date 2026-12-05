@@ -1,7 +1,6 @@
 const express = require('express')
 const projectsRouter = require("./routes/projects")
 const tasksRouter = require("./routes/tasks")
-
 const app = express()
 
 app.use(express.json())
